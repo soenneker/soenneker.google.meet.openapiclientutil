@@ -45,9 +45,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.64" />
-        <PackageReference Include="Soenneker.Google.Meet.HttpClients" Version="11.0.26" />
-        <PackageReference Include="Soenneker.Google.Meet.OpenApiClient" Version="11.0.7" />
+        <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.65" />
+        <PackageReference Include="Soenneker.Google.Meet.HttpClients" Version="11.0.28" />
+        <PackageReference Include="Soenneker.Google.Meet.OpenApiClient" Version="11.0.8" />
         <PackageReference Include="Soenneker.Utils.AsyncSingleton" Version="11.0.905" />
     </ItemGroup>
 </Project>

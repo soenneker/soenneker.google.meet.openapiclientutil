@@ -19,13 +19,14 @@ public sealed class GoogleMeetOpenApiClientUtil : IGoogleMeetOpenApiClientUtil
 
     public GoogleMeetOpenApiClientUtil(IGoogleMeetOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<GoogleMeetOpenApiClient>(async token =>
+        _client = new AsyncSingleton<GoogleMeetOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((IGoogleMeetOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetValueStrict<string>("Google:Meet:AccessToken");
-            string authHeaderName = configuration["Meet:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = configuration["Meet:AuthHeaderValueTemplate"] ?? "Bearer {token}";
+            var apiKey = config.GetStringStrict("Google:Meet:AccessToken");
+            string authHeaderName = config["Meet:AuthHeaderName"] ?? "Authorization";
+            string authHeaderValueTemplate = config["Meet:AuthHeaderValueTemplate"] ?? "Bearer {token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
